@@ -37,6 +37,7 @@ Requires the companion helper app (macOS or Windows, free, open source).
 - **tabs**: The extension must see the URL a tab is navigating to in order to decide whether it belongs in this profile, and must close the tab after the link reopens in the user's chosen profile. This is the core, user-visible function of the extension.
 - **nativeMessaging**: Chrome extensions cannot open a URL in a different Chrome profile. The extension sends the URL to a small companion app (open source, installed explicitly by the user) which launches the chosen profile. Without it the product cannot exist.
 - **storage**: Saves the user's settings: on/off, chosen target profile, and their list of domains that stay in the current profile.
+- **Host access to mail.google.com**: A content script intercepts clicks on external links inside Gmail before the browser opens a tab for them, making the reroute instant and flash-free (Gmail-in-a-dedicated-profile is the extension's primary use case). It reads no page content and collects nothing; links on other sites are handled by the tabs fallback instead.
 - **Remote code**: None. All code is packaged.
 
 ## Privacy disclosures (dashboard form)
