@@ -1,0 +1,61 @@
+# Chrome Web Store listing copy
+
+## Name
+Open Links As…
+
+## Summary (132 chars max)
+Keep a profile just for Gmail. Every outside link you click automatically opens in your main profile, no more right-clicking.
+
+## Category
+Workflow & Planning (alt: Tools)
+
+## Description
+
+Do you keep a separate Chrome profile signed in to a work or secondary Google account, maybe as a Gmail app window? Then you know the routine: every link you click opens in that profile, where you are not signed in to anything, so you right-click and choose "Open Link as..." for the profile you actually use. Every. Single. Time.
+
+Open Links As… does that for you, automatically.
+
+Install it in the profile you want links routed AWAY from. From then on, any link that leaves your allowed sites (by default, Google's own) instantly reopens in the profile you choose, and the stray tab closes itself. Your Gmail window stays signed in to the right account. Links land where you actually live.
+
+HOW IT WORKS
+
+Chrome extensions cannot open a different profile by themselves, which is why this extension did not exist before. Open Links As… pairs with a tiny open-source helper app (a one-command install, takes about a minute) that does exactly one job: open a link in the profile you picked. Setup instructions appear right on the options page after install.
+
+- Pick your target profile from a friendly dropdown, no typing profile names
+- Choose which sites stay in the current profile (defaults cover Gmail, Drive, Docs and other Google sites)
+- Toggle it off any time
+- If the helper is not installed, links just open normally, nothing breaks
+
+PRIVACY
+
+Everything runs on your computer. No data is collected, logged or sent anywhere, ever. No accounts, no servers, no analytics. The helper only accepts commands from this extension and only opens http/https links. Full source code: github.com/rsmith4321/open-links-as
+
+Requires the companion helper app (macOS or Windows, free, open source).
+
+## Permission justifications (for the review form)
+
+- **tabs**: The extension must see the URL a tab is navigating to in order to decide whether it belongs in this profile, and must close the tab after the link reopens in the user's chosen profile. This is the core, user-visible function of the extension.
+- **nativeMessaging**: Chrome extensions cannot open a URL in a different Chrome profile. The extension sends the URL to a small companion app (open source, installed explicitly by the user) which launches the chosen profile. Without it the product cannot exist.
+- **storage**: Saves the user's settings: on/off, chosen target profile, and their list of domains that stay in the current profile.
+- **Remote code**: None. All code is packaged.
+
+## Privacy disclosures (dashboard form)
+
+- Single purpose: Reroute links clicked in this Chrome profile so they open in another Chrome profile chosen by the user.
+- Data collected: none (check nothing in the data disclosure grid).
+- Privacy policy URL: https://rsmith4321.github.io/open-links-as/privacy.html
+
+## Assets
+
+- Icon 128x128: extension/icons/icon128.png
+- Screenshots 1280x800 (TODO, take after install):
+  1. Options page with helper connected and profile dropdown open
+  2. Gmail app window + link landing in personal profile (before/after style composite)
+  3. The "stays here" domain list
+- Small promo tile 440x280: TODO (icon on gradient + one-line tagline)
+
+## Publish settings
+
+- Visibility: Public
+- Regions: all
+- Pricing: free

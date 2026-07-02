@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Open Links As… settings</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --fg: #1a1a1a;
+      --muted: #666;
+      --border: #d0d0d0;
+      --accent: #1a73e8;
+      --ok: #188038;
+      --bad: #d93025;
+      --card: #fff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --fg: #e8eaed; --muted: #9aa0a6; --border: #3c4043; --card: #292a2d; --ok: #81c995; --bad: #f28b82; }
+      body { background: #202124; }
+    }
+    body {
+      font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--fg);
+      max-width: 620px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    h1 { font-size: 22px; font-weight: 600; margin-bottom: 4px; }
+    .sub { color: var(--muted); margin-bottom: 24px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+    .card h2 { font-size: 15px; font-weight: 600; margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+    .card h2 svg { width: 18px; height: 18px; flex: none; }
+    label.row { display: flex; align-items: center; gap: 10px; margin: 8px 0; cursor: pointer; }
+    select, textarea {
+      width: 100%;
+      box-sizing: border-box;
+      font: inherit;
+      color: inherit;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin-top: 6px;
+    }
+    textarea { height: 110px; resize: vertical; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; }
+    .status { display: flex; align-items: center; gap: 8px; }
+    .status svg { width: 16px; height: 16px; flex: none; }
+    .status.ok { color: var(--ok); }
+    .status.bad { color: var(--bad); }
+    .hint { color: var(--muted); font-size: 13px; margin-top: 6px; }
+    .hint a { color: var(--accent); }
+    #saved {
+      color: var(--ok);
+      font-size: 13px;
+      opacity: 0;
+      transition: opacity .2s;
+      margin-left: 10px;
+    }
+    #saved.show { opacity: 1; }
+    .footer { color: var(--muted); font-size: 12px; margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <h1>Open Links As…</h1>
+  <p class="sub">Links clicked in <strong>this</strong> profile will automatically reopen in the profile you choose below.</p>
+
+  <div class="card">
+    <h2>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01"/></svg>
+      Helper app
+    </h2>
+    <div id="helper-status" class="status">
+      <span>Checking…</span>
+    </div>
+    <p class="hint" id="helper-hint" hidden>
+      The companion helper is not installed or not reachable. Links will keep opening in this profile until it is set up.
+      <a href="https://github.com/rsmith4321/open-links-as#install" target="_blank" rel="noopener">Install instructions</a>
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a6 6 0 0 1 6-6"/><circle cx="17" cy="14" r="3"/><path d="M13 21v-1a4 4 0 0 1 8 0v1"/></svg>
+      Open links in this profile
+    </h2>
+    <select id="profile"></select>
+    <p class="hint">This is the profile links will jump to, usually your main personal profile. Take care not to pick the profile you are in right now.</p>
+  </div>
+
+  <div class="card">
+    <h2>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      Sites that stay in this profile
+    </h2>
+    <textarea id="stay" spellcheck="false"></textarea>
+    <p class="hint">One domain per line. Subdomains are included automatically, so <code>google.com</code> also covers <code>mail.google.com</code>. Everything else gets rerouted.</p>
+  </div>
+
+  <div class="card">
+    <label class="row">
+      <input type="checkbox" id="enabled">
+      <span>Enable link routing</span>
+      <span id="saved">Saved</span>
+    </label>
+  </div>
+
+  <p class="footer">Settings save automatically. Open source: <a href="https://github.com/rsmith4321/open-links-as" target="_blank" rel="noopener">github.com/rsmith4321/open-links-as</a></p>
+
+  <script src="options.js"></script>
+</body>
+</html>

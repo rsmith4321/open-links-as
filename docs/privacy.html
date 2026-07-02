@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy - Open Links As…</title>
+  <style>
+    body { font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #1a1a1a; max-width: 680px; margin: 48px auto; padding: 0 20px; }
+    h1 { font-size: 26px; } h2 { font-size: 19px; margin-top: 32px; }
+    .updated { color: #666; font-size: 14px; }
+    a { color: #1a5fd0; }
+  </style>
+</head>
+<body>
+  <h1>Privacy Policy</h1>
+  <p class="updated">Open Links As… browser extension and companion helper. Last updated: July 2, 2026.</p>
+
+  <h2>The short version</h2>
+  <p>Everything happens on your computer. This extension collects no data, stores no data outside your own browser, and sends nothing to any server, ours or anyone else's.</p>
+
+  <h2>What the extension does with URLs</h2>
+  <p>When you click a link in the Chrome profile where the extension is installed, the extension checks the link's domain against your "stays here" list. If it should be rerouted, the URL is passed to the companion helper app on your computer through Chrome's native messaging channel, and the helper opens it in the Chrome profile you chose. The URL is used for that single action and is not logged, stored, or transmitted anywhere.</p>
+
+  <h2>What is stored</h2>
+  <p>Your settings: whether routing is enabled, the target profile, and your domain list. They are kept in Chrome's extension storage (<code>chrome.storage.sync</code>), which may sync between your own Chrome installations through your Google account, the same way any extension's settings do. The helper reads Chrome's local profile list (profile names and their account emails) only to show you a profile picker in the Options page; that information never leaves your machine.</p>
+
+  <h2>What is never collected</h2>
+  <p>No browsing history, no analytics, no telemetry, no crash reports, no personal information, no cookies. There are no accounts and no servers.</p>
+
+  <h2>The companion helper</h2>
+  <p>The helper is a small open-source program installed by you. Chrome only allows this specific extension to talk to it. It accepts exactly three commands: report its version, list your Chrome profiles, and open an http(s) link in a profile you chose. Its full source code is public at <a href="https://github.com/rsmith4321/open-links-as">github.com/rsmith4321/open-links-as</a>.</p>
+
+  <h2>Changes and contact</h2>
+  <p>If this policy ever changes, the update will appear on this page with a new date. Questions: open an issue at <a href="https://github.com/rsmith4321/open-links-as/issues">github.com/rsmith4321/open-links-as/issues</a>.</p>
+</body>
+</html>

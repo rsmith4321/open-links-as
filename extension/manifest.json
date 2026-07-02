@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Open Links As…",
+  "version": "1.0.0",
+  "description": "Keep a Chrome profile just for Gmail (or any site) and have every outside link automatically open in your main profile.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA7idFjnG4lt8phiE8/KjIIuW17cZMsJ5sernTjFlGe2HQ1Xpz+Z5z+9moPu+2iafPeh8aNkNJLL6GuiIImyiccnSoT2jPNWwjoCYPM0K7gU/GacahJwlYPZcI4TURh/vj4PxnRiSLVVJ9PexCeCbcmVgZ3C3ozUjC3eRryASllPjEkk6WmErNE3kExctNb+2uXq8DLGFCb5qwMD5URrSDJOaoA8/TCPfGsA6Li1ZOxZnMTOYr29GmfKh4lFcoxRK0BRD3uSeNACdJS9aB0Ztg9EJeLHdgR6LRjCkE/JtzRI8iLakBq8+WxKqv11En/yEWBe+VhIcNgdbIUrUoNc4IrQIDAQAB",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["tabs", "nativeMessaging", "storage"],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "action": {
+    "default_title": "Open Links As… settings"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
