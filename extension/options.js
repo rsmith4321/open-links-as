@@ -33,14 +33,23 @@ let saveTimer = null;
 function save() {
   const stayDomains = $("stay")
     .value.split("\n")
-    .map((s) => s.trim().toLowerCase())
+    // Normalize pasted URLs down to bare hostnames so entries always match.
+    .map((s) =>
+      s
+        .trim()
+        .toLowerCase()
+        .replace(/^https?:\/\//, "")
+        .replace(/^\./, "")
+        .split("/")[0]
+    )
     .filter(Boolean);
+  const update = { enabled: $("enabled").checked, stayDomains };
+  // Never overwrite the saved profile while the helper is unreachable or
+  // nothing real is selected; the dropdown is empty in those states.
+  const sel = $("profile");
+  if (!sel.disabled && sel.value) update.targetProfile = sel.value;
   chrome.storage.sync.set(
-    {
-      enabled: $("enabled").checked,
-      targetProfile: $("profile").value,
-      stayDomains,
-    },
+    update,
     () => {
       $("saved").classList.add("show");
       clearTimeout(saveTimer);
@@ -53,6 +62,13 @@ async function init() {
   const settings = await chrome.storage.sync.get(DEFAULTS);
   $("enabled").checked = settings.enabled;
   $("stay").value = settings.stayDomains.join("\n");
+
+  // Attach these before any native round-trip so early edits aren't lost.
+  $("enabled").addEventListener("change", save);
+  $("stay").addEventListener("input", () => {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(save, 600);
+  });
 
   const statusEl = $("helper-status");
   const ping = await sendNative({ cmd: "ping" });
@@ -84,12 +100,7 @@ async function init() {
     sel.disabled = true;
   }
 
-  $("enabled").addEventListener("change", save);
   $("profile").addEventListener("change", save);
-  $("stay").addEventListener("input", () => {
-    clearTimeout(saveTimer);
-    saveTimer = setTimeout(save, 600);
-  });
 }
 
 init();

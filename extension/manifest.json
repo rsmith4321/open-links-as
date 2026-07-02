@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Open Links As…",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Keep a Chrome profile just for Gmail (or any site) and have every outside link automatically open in your main profile.",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA7idFjnG4lt8phiE8/KjIIuW17cZMsJ5sernTjFlGe2HQ1Xpz+Z5z+9moPu+2iafPeh8aNkNJLL6GuiIImyiccnSoT2jPNWwjoCYPM0K7gU/GacahJwlYPZcI4TURh/vj4PxnRiSLVVJ9PexCeCbcmVgZ3C3ozUjC3eRryASllPjEkk6WmErNE3kExctNb+2uXq8DLGFCb5qwMD5URrSDJOaoA8/TCPfGsA6Li1ZOxZnMTOYr29GmfKh4lFcoxRK0BRD3uSeNACdJS9aB0Ztg9EJeLHdgR6LRjCkE/JtzRI8iLakBq8+WxKqv11En/yEWBe+VhIcNgdbIUrUoNc4IrQIDAQAB",
   "background": {

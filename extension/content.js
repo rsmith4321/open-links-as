@@ -60,6 +60,8 @@ function intercept(e) {
   if (!settings.enabled || !settings.targetProfile) return;
   const a = e.target instanceof Element && e.target.closest("a[href]");
   if (!a) return;
+  // Links inside a compose draft get clicked to edit them, not follow them.
+  if (a.isContentEditable) return;
   const target = externalTarget(a.href);
   if (!target) return;
   e.preventDefault();

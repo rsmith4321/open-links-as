@@ -20,7 +20,25 @@ echo "== store zip =="
 VERSION=$(python3 -c "import json; print(json.load(open('extension/manifest.json'))['version'])")
 ZIP="dist/open-links-as-extension-$VERSION.zip"
 rm -f "$ZIP"
-(cd extension && zip -qr "../$ZIP" . -x "icons/icon.svg" -x ".*")
+# CWS FIRST upload: manifest must NOT contain "key"; instead key.pem at the
+# zip root preserves our extension ID. Later uploads: no key.pem, no "key".
+STAGE=$(mktemp -d)
+cp -R extension/. "$STAGE/"
+rm -f "$STAGE/icons/icon.svg"
+python3 - "$STAGE/manifest.json" <<'EOF'
+import json, sys
+p = sys.argv[1]
+m = json.load(open(p))
+m.pop("key", None)
+json.dump(m, open(p, "w"), indent=2)
+EOF
+if [ -f key.pem ]; then
+  cp key.pem "$STAGE/key.pem"
+else
+  echo "WARNING: key.pem not found; upload would get a NEW extension ID" >&2
+fi
+(cd "$STAGE" && zip -qr - . -x ".*") > "$ZIP"
+rm -rf "$STAGE"
 
 echo
 ls -la dist/

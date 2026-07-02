@@ -28,8 +28,11 @@ if [ "${1:-}" = "--local" ] && [ -n "${2:-}" ]; then
   cp "$2" "$BIN"
 else
   echo "Downloading helper..."
-  curl -fsSL -o "$BIN" \
+  # Download to a temp name then rename, so an interrupted transfer can't
+  # leave a truncated binary behind the registered manifest.
+  curl -fsSL -o "$BIN.tmp" \
     "https://github.com/$REPO/releases/latest/download/open-links-as-host-macos"
+  mv "$BIN.tmp" "$BIN"
 fi
 chmod +x "$BIN"
 

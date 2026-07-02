@@ -21,7 +21,7 @@ import (
 	"strings"
 )
 
-const version = "1.0.0"
+const version = "1.2.0"
 
 type request struct {
 	Cmd     string `json:"cmd"`
@@ -95,9 +95,6 @@ func writeMessage(w io.Writer, resp response) {
 	data, _ := json.Marshal(resp)
 	binary.Write(w, binary.LittleEndian, uint32(len(data)))
 	w.Write(data)
-	if f, ok := w.(*os.File); ok {
-		f.Sync()
-	}
 }
 
 // --- profile discovery ---
@@ -160,7 +157,8 @@ func openInProfile(url, profile string) error {
 	if !strings.HasPrefix(url, "http://") && !strings.HasPrefix(url, "https://") {
 		return errors.New("only http(s) links can be reopened")
 	}
-	if profile == "" || strings.ContainsAny(profile, "\\/") || strings.HasPrefix(profile, "-") {
+	if profile == "" || profile == "." || profile == ".." ||
+		strings.ContainsAny(profile, "\\/") || strings.HasPrefix(profile, "-") {
 		return errors.New("invalid profile directory")
 	}
 	profileArg := "--profile-directory=" + profile
@@ -172,7 +170,13 @@ func openInProfile(url, profile string) error {
 		if err != nil {
 			return err
 		}
-		return exec.Command(chrome, profileArg, url).Start()
+		cmd := exec.Command(chrome, profileArg, url)
+		detachFromJob(cmd)
+		if err := cmd.Start(); err != nil {
+			// Breakaway can be denied in policy-managed jobs; degrade gracefully.
+			return exec.Command(chrome, profileArg, url).Start()
+		}
+		return nil
 	default:
 		return exec.Command("google-chrome", profileArg, url).Start()
 	}

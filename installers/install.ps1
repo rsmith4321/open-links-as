@@ -8,6 +8,9 @@
 param([switch]$Uninstall)
 
 $ErrorActionPreference = "Stop"
+$ProgressPreference = "SilentlyContinue"
+[Net.ServicePointManager]::SecurityProtocol = `
+    [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 
 $Repo     = "rsmith4321/open-links-as"
 $ExtId    = "aoeenbjdbcdkedapimfapfefnooagjbf"
@@ -29,15 +32,17 @@ New-Item -ItemType Directory -Force -Path $AppDir | Out-Null
 $arch = if ($env:PROCESSOR_ARCHITECTURE -eq "ARM64") { "arm64" } else { "x64" }
 $asset = "open-links-as-host-windows-$arch.exe"
 Write-Host "Downloading helper ($arch)..."
-Invoke-WebRequest -Uri "https://github.com/$Repo/releases/latest/download/$asset" -OutFile $Bin
+Invoke-WebRequest -UseBasicParsing -Uri "https://github.com/$Repo/releases/latest/download/$asset" -OutFile $Bin
 
-@{
+$json = @{
     name            = $HostName
     description     = "Opens links in a different Chrome profile for the Open Links As extension"
     path            = $Bin
     type            = "stdio"
     allowed_origins = @("chrome-extension://$ExtId/")
-} | ConvertTo-Json | Set-Content -Path $Manifest -Encoding UTF8
+} | ConvertTo-Json
+# BOM-less UTF-8 so the manifest is byte-identical under PowerShell 5.1 and 7.
+[IO.File]::WriteAllText($Manifest, $json, [Text.UTF8Encoding]::new($false))
 
 New-Item -Path $RegKey -Force | Out-Null
 Set-ItemProperty -Path $RegKey -Name "(Default)" -Value $Manifest
